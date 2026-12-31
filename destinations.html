@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destinations - WanderWay Travels</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f8fa;
+    color: #243746;
+    line-height: 1.7;
+}
+
+/* Header */
+header {
+    background: linear-gradient(120deg, #063b53, #008b9e);
+    color: white;
+    padding: 40px 5%;
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 18px;
+    color: #d7eff5;
+}
+
+/* Navigation */
+nav {
+    margin-top: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    border: 2px solid #70aaba;
+    border-radius: 35px;
+    padding: 10px 20px;
+    font-weight: bold;
+}
+
+nav a:hover,
+nav a.active {
+    background: #ffb900;
+    color: #18313d;
+    border-color: #ffb900;
+}
+
+/* Main Section */
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 45px 25px;
+}
+
+.subtitle {
+    color: #087c89;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+main h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.intro {
+    font-size: 19px;
+    margin-bottom: 35px;
+}
+
+/* Destination Cards */
+.destination-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.destination-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    transition: 0.3s;
+}
+
+.destination-card:hover {
+    transform: translateY(-5px);
+}
+
+.destination-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.card-content h3 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.card-content p {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.card-content a {
+    color: #2525a0;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* Video Section */
+.video-section {
+    margin-top: 55px;
+}
+
+.video-section h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.video-section p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+video {
+    width: 100%;
+    max-height: 400px;
+    border-radius: 18px;
+    background: #092b40;
+}
+
+/* Footer */
+footer {
+    background: #062b40;
+    color: white;
+    padding: 40px 5%;
+    margin-top: 30px;
+}
+
+footer h2 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    margin-bottom: 20px;
+}
+
+footer a {
+    color: #ffc857;
+    text-decoration: none;
+    margin-right: 15px;
+    font-size: 17px;
+}
+
+footer small {
+    display: block;
+    margin-top: 25px;
+    color: #b9cbd5;
+}
+
+/* Mobile Responsive */
+@media (max-width: 650px) {
+    header h1 {
+        font-size: 28px;
+    }
+
+    .destination-container {
+        grid-template-columns: 1fr;
+    }
+
+    main h2 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+    <h1>✦ WANDERWAY TRAVELS</h1>
+    <p>Every journey has a beautiful story.</p>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="destinations.html" class="active">Destinations</a>
+        <a href="booking.html">Booking</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<!-- Main Content -->
+<main>
+
+    <p class="subtitle">FIND YOUR NEXT ESCAPE</p>
+
+    <h2>Explore our destinations</h2>
+
+    <p class="intro">
+        From peaceful hill stations to sunny coastlines,
+        discover places worth visiting. These are sample
+        destinations and routes for the website demonstration.
+    </p>
+
+    <!-- Destination Cards -->
+    <div class="destination-container">
+
+        <!-- Munnar -->
+        <div class="destination-card">
+            <img src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2"
+                 alt="Munnar tea gardens">
+
+            <div class="card-content">
+                <h3>Munnar, Kerala</h3>
+                <p>Rolling tea gardens, cool weather and scenic mountain views.</p>
+                <a href="booking.html">Plan this trip →</a>
+            </div>
+        </div>
+
+        <!-- Alappuzha -->
+        <div class="destination-card">
+            <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944"
+                 alt="Kerala backwaters">
+
+            <div class="card-content">
+                <h3>Alappuzha, Kerala</h3>
+                <p>Beautiful backwaters, houseboats and peaceful waterways.</p>
+                <a href="booking.html">Plan this trip →</a>
+            </div>
+        </div>
+
+        <!-- Goa -->
+        <div class="destination-card">
+            <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2"
+                 alt="Goa beach">
+
+            <div class="card-content">
+                <h3>Goa</h3>
+                <p>Golden beaches, lively markets and coastal sunsets.</p>
+                <a href="booking.html">Plan this trip →</a>
+            </div>
+        </div>
+
+        <!-- Agra -->
+        <div class="destination-card">
+            <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523"
+                 alt="Taj Mahal in Agra">
+
+            <div class="card-content">
+                <h3>Agra, Uttar Pradesh</h3>
+                <p>Explore the Taj Mahal and the city's rich heritage.</p>
+                <a href="booking.html">Plan this trip →</a>
+            </div>
+        </div>
+
+        <!-- Ooty -->
+        <div class="destination-card">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"
+                 alt="Himalayan mountain scenery">
+
+            <div class="card-content">
+                <h3>Ooty, Tamil Nadu</h3>
+                <p>Enjoy gardens, mountain roads and refreshing hill-country views.</p>
+                <a href="booking.html">Plan this trip →</a>
+            </div>
+        </div>
+
+        <!-- Jaipur -->
+        <div class="destination-card">
+            <img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a"
+                 alt="Jaipur palace architecture">
+
+            <div class="card-content">
+                <h3>Jaipur, Rajasthan</h3>
+                <p>Discover colourful bazaars, forts and royal architecture.</p>
+                <a href="booking.html">Plan this trip →</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Travel Inspiration -->
+    <section class="video-section">
+
+        <h2>Travel inspiration</h2>
+
+        <p>
+            Take a moment to enjoy this sample nature video.
+            Explore the beauty of travelling and discover new places.
+        </p>
+
+        <video controls>
+            <source src="travel-video.mp4" type="video/mp4">
+            Your browser does not support video.
+        </video>
+
+        <p style="color:#71838c; margin-top:20px;">
+            Enjoy beautiful travel destinations and plan your next adventure.
+        </p>
+
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+
+    <h2>WANDERWAY TRAVELS</h2>
+
+    <p>Travel comfortably. Explore endlessly.</p>
+
+    <div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="booking.html">Book a Trip</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <small>
+        © 2026 WanderWay Travels. Student project demonstration website.
+    </small>
+
+</footer>
+
+</body>
+</html>

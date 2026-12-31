@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WanderWay Travels | Booking</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --navy: #10263e;
+      --teal: #17677a;
+      --gold: #f5bd3e;
+      --ink: #202d3c;
+      --muted: #66727e;
+      --page: #f3f7fa;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .hero {
+      padding: 34px max(22px, calc((100% - 1120px) / 2)) 30px;
+      color: white;
+      background: linear-gradient(115deg, #102b49, #16748a);
+    }
+    .brand { margin: 0; font-size: clamp(28px, 5vw, 48px); line-height: 1.15; }
+    .tagline { margin: 12px 0 26px; color: #dcecf2; font-size: clamp(16px, 2.5vw, 22px); }
+    .nav { display: flex; flex-wrap: wrap; gap: 12px; }
+    .nav a {
+      display: inline-block;
+      padding: 9px 17px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 28px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .nav a.active, .nav a:hover { color: #182638; background: var(--gold); border-color: var(--gold); }
+    main { width: min(100% - 36px, 940px); margin: 42px auto 58px; }
+    .eyebrow { color: var(--teal); font-weight: 800; letter-spacing: 2px; font-size: 14px; }
+    h2 { margin: 18px 0 12px; font-size: clamp(32px, 5vw, 48px); line-height: 1.2; }
+    .intro { font-size: 18px; color: #344253; margin-bottom: 24px; }
+    .notice {
+      background: #fff7df; border-left: 5px solid var(--gold);
+      border-radius: 5px; padding: 16px 20px; margin: 22px 0 26px;
+    }
+    .form-card {
+      background: white; border: 1px solid #e2e8ed; border-radius: 18px;
+      padding: clamp(20px, 4vw, 38px); box-shadow: 0 4px 18px rgba(22,42,60,.04);
+    }
+    h3 { font-size: 28px; margin: 0 0 24px; }
+    .section-title { margin: 32px 0 18px; font-size: 28px; }
+    .field { margin-bottom: 19px; }
+    label, legend { display: block; font-weight: 700; margin-bottom: 8px; font-size: 17px; }
+    input, select, textarea {
+      width: 100%; min-height: 54px; padding: 13px 15px;
+      border: 1px solid #cfd8df; border-radius: 8px;
+      background: #fff; color: #1f2933; font: inherit; font-size: 16px;
+    }
+    textarea { min-height: 135px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      outline: 3px solid rgba(23,103,122,.15); border-color: var(--teal);
+    }
+    fieldset { border: 1px solid #dce4e9; border-radius: 12px; padding: 18px; margin: 24px 0; }
+    legend { padding: 0 5px; }
+    .hint { color: var(--muted); margin: 0 0 16px; }
+    .seat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 440px; }
+    .seat {
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 10px 6px; background: #eef6f7; border: 1px solid #d3e2e5;
+      border-radius: 9px; font-weight: 500; cursor: pointer;
+    }
+    .seat input { width: 18px; min-height: auto; height: 18px; margin: 0; accent-color: var(--teal); }
+    .seat.selected { background: #d8eeee; border-color: var(--teal); }
+    .confirm { display: flex; align-items: flex-start; gap: 10px; margin: 24px 0; font-weight: 500; }
+    .confirm input { width: 19px; min-height: 19px; height: 19px; margin-top: 5px; accent-color: var(--teal); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    button {
+      border: 0; border-radius: 9px; padding: 13px 22px; font: inherit;
+      font-weight: 700; font-size: 16px; cursor: pointer;
+    }
+    .submit { background: var(--gold); color: #26313c; }
+    .clear { background: #e9eef2; color: #26313c; }
+    button:hover { filter: brightness(.97); }
+    #message { display: none; margin-top: 20px; padding: 14px; border-radius: 8px; background: #e8f5ed; color: #185b35; }
+    footer { background: var(--navy); color: #d9e3ed; padding: 30px max(22px, calc((100% - 1120px) / 2)); }
+    footer strong { display: block; color: white; font-size: 20px; margin-bottom: 8px; }
+    footer p { margin: 8px 0 14px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; color: #f4c65d; margin: 16px 0; }
+    .copyright { color: #aebdca; font-size: 14px; }
+    @media (max-width: 520px) {
+      .hero { padding-top: 25px; }
+      .nav { gap: 8px; }
+      .nav a { padding: 8px 13px; font-size: 15px; }
+      main { margin-top: 30px; }
+      .seat-grid { gap: 7px; }
+      .seat { font-size: 14px; }
+      .actions button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="home">
+    <h1 class="brand">✦ WANDERWAY TRAVELS</h1>
+    <p class="tagline">Every journey has a beautiful story.</p>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#destinations">Destinations</a>
+      <a class="active" href="#booking">Booking</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="booking">
+    <div class="eyebrow">YOUR JOURNEY STARTS HERE</div>
+    <h2>Book your bus journey</h2>
+    <p class="intro">Complete the form below to submit a booking enquiry. Fields marked with * are required.</p>
+
+    <div class="notice">
+      <strong>Student project note:</strong> This is a front-end demonstration form.
+      It validates required fields in your browser but does not process payments,
+      reserve real seats or send bookings to a travel agency.
+    </div>
+
+    <form class="form-card" id="bookingForm">
+      <h3>Journey details</h3>
+
+      <div class="field">
+        <label for="departure">Departure city *</label>
+        <input id="departure" name="departure" type="text" placeholder="e.g. Kochi" required>
+      </div>
+
+      <div class="field">
+        <label for="destination">Destination *</label>
+        <select id="destination" name="destination" required>
+          <option value="">Choose your destination</option>
+          <option>Chennai</option>
+          <option>Coimbatore</option>
+          <option>Bengaluru</option>
+          <option>Madurai</option>
+          <option>Ooty</option>
+          <option>Kochi</option>
+          <option>Hyderabad</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="journeyDate">Journey date *</label>
+        <input id="journeyDate" name="journeyDate" type="date" required>
+      </div>
+
+      <div class="field">
+        <label for="returnDate">Return date</label>
+        <input id="returnDate" name="returnDate" type="date">
+      </div>
+
+      <div class="field">
+        <label for="time">Preferred departure time *</label>
+        <select id="time" name="time" required>
+          <option value="">Select a time</option>
+          <option>Morning (6 AM – 12 PM)</option>
+          <option>Afternoon (12 PM – 4 PM)</option>
+          <option>Evening (4 PM – 8 PM)</option>
+          <option>Night (8 PM – 12 AM)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="bus">Bus category *</label>
+        <select id="bus" name="bus" required>
+          <option value="">Choose a bus</option>
+          <option>AC Seater</option>
+          <option>Non-AC Seater</option>
+          <option>AC Sleeper</option>
+          <option>Non-AC Sleeper</option>
+          <option>Luxury Volvo</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="passengers">Number of passengers *</label>
+        <input id="passengers" name="passengers" type="number" min="1" max="4" value="1" required>
+      </div>
+
+      <h3 class="section-title">Passenger information</h3>
+
+      <div class="field">
+        <label for="name">Lead passenger name *</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email address *</label>
+        <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone number *</label>
+        <input id="phone" name="phone" type="tel" placeholder="Enter your contact number"
+               pattern="[0-9+\-\s()]{7,15}" autocomplete="tel" required>
+      </div>
+
+      <fieldset>
+        <legend>Choose preferred seats (demo only)</legend>
+        <p class="hint">Select up to four preferred seats. Seat availability is not checked or reserved by this demo.</p>
+        <div class="seat-grid">
+          <label class="seat"><input type="checkbox" name="seats" value="A1"> A1</label>
+          <label class="seat"><input type="checkbox" name="seats" value="A2"> A2</label>
+          <label class="seat"><input type="checkbox" name="seats" value="A3"> A3</label>
+          <label class="seat"><input type="checkbox" name="seats" value="A4"> A4</label>
+          <label class="seat"><input type="checkbox" name="seats" value="B1"> B1</label>
+          <label class="seat"><input type="checkbox" name="seats" value="B2"> B2</label>
+          <label class="seat"><input type="checkbox" name="seats" value="B3"> B3</label>
+          <label class="seat"><input type="checkbox" name="seats" value="B4"> B4</label>
+          <label class="seat"><input type="checkbox" name="seats" value="C1"> C1</label>
+          <label class="seat"><input type="checkbox" name="seats" value="C2"> C2</label>
+          <label class="seat"><input type="checkbox" name="seats" value="C3"> C3</label>
+          <label class="seat"><input type="checkbox" name="seats" value="C4"> C4</label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="requests">Special requests</label>
+        <textarea id="requests" name="requests" placeholder="Add any travel preferences here..."></textarea>
+      </div>
+
+      <label class="confirm">
+        <input type="checkbox" id="confirm" required>
+        <span>I confirm that the details entered above are correct. *</span>
+      </label>
+
+      <div class="actions">
+        <button class="submit" type="submit">Submit booking enquiry</button>
+        <button class="clear" type="reset">Clear form</button>
+      </div>
+      <div id="message" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <footer id="contact">
+    <strong>WANDERWAY TRAVELS</strong>
+    <p>Travel comfortably. Explore endlessly.</p>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#booking">Book a Trip</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="copyright">© 2026 WanderWay Travels. Student project demonstration website.</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('bookingForm');
+    const seatInputs = [...document.querySelectorAll('input[name="seats"]')];
+    const message = document.getElementById('message');
+    const journeyDate = document.getElementById('journeyDate');
+    const returnDate = document.getElementById('returnDate');
+
+    // Prevent choosing a journey date in the past.
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+      .toISOString().split('T')[0];
+    journeyDate.min = localToday;
+    returnDate.min = localToday;
+
+    journeyDate.addEventListener('change', () => {
+      returnDate.min = journeyDate.value || localToday;
+      if (returnDate.value && returnDate.value < journeyDate.value) {
+        returnDate.value = '';
+      }
+    });
+
+    // Allow a maximum of four preferred seats.
+    seatInputs.forEach(input => {
+      input.addEventListener('change', () => {
+        const selected = seatInputs.filter(seat => seat.checked);
+        if (selected.length > 4) {
+          input.checked = false;
+          alert('You can select up to four preferred seats only.');
+        }
+        input.closest('.seat').classList.toggle('selected', input.checked);
+      });
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      const passengerCount = Number(document.getElementById('passengers').value);
+      const selectedSeats = seatInputs.filter(seat => seat.checked);
+
+      if (passengerCount < 1 || passengerCount > 4) {
+        alert('Number of passengers must be between 1 and 4.');
+        return;
+      }
+      if (selectedSeats.length > passengerCount) {
+        alert('Please select no more preferred seats than the number of passengers.');
+        return;
+      }
+
+      const passengerName = document.getElementById('name').value.trim();
+      message.style.display = 'block';
+      message.textContent = `Thank you, ${passengerName}! Your booking enquiry form has been validated. This demo does not send or reserve a real booking.`;
+      message.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    form.addEventListener('reset', () => {
+      message.style.display = 'none';
+      seatInputs.forEach(seat => seat.closest('.seat').classList.remove('selected'));
+      setTimeout(() => {
+        journeyDate.min = localToday;
+        returnDate.min = localToday;
+      }, 0);
+    });
+  </script>
+</body>
+</html>
